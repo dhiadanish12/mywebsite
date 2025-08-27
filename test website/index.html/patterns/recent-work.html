@@ -1,0 +1,88 @@
+<!--
+Title: Recent Work Slider
+Slug: bangsawan/recent-work
+Categories: media
+Description: A horizontal slider showcasing recent work; each card links to a service page.
+-->
+
+<!-- Wrapper -->
+<!-- wp:group {"style":{"spacing":{"padding":{"top":"20px","bottom":"20px","left":"16px","right":"16px"}},"border":{"radius":"12px"}},"backgroundColor":"contrast"} -->
+<div class="wp-block-group has-contrast-background-color has-background" style="border-radius:12px;padding-top:20px;padding-right:16px;padding-bottom:20px;padding-left:16px"><!-- wp:heading {"textAlign":"center","level":2,"style":{"typography":{"fontWeight":"800","letterSpacing":"1px"}},"textColor":"background"} -->
+<h2 class="has-text-align-center has-background-color has-text-color" style="font-weight:800;letter-spacing:1px">RECENT WORK:</h2>
+<!-- /wp:heading -->
+
+<!-- HTML slider (kept simple to work in block pattern) -->
+<!-- wp:html -->
+<section id="recent-work-theme" style="position:relative; color:#fff; border-radius:12px;">
+  <style>
+    #recent-work-theme .rw-viewport{overflow:hidden; max-width:1200px; margin:0 auto}
+    #recent-work-theme .rw-track{display:flex; gap:16px; transition:transform .4s ease}
+    #recent-work-theme .rw-card{position:relative; flex:0 0 calc(25% - 12px); height:260px; border-radius:8px; background:#222 center/cover no-repeat; box-shadow:0 0 0 3px rgba(255,255,255,.25) inset}
+    #recent-work-theme .rw-card h3{position:absolute; inset:auto 0 16px 0; margin:0; text-align:center; font-weight:800; text-shadow:0 2px 8px rgba(0,0,0,.6)}
+    #recent-work-theme .rw-card a{position:absolute; inset:0}
+    #recent-work-theme .rw-ctrl{position:absolute; bottom:14px; left:16px; display:flex; gap:10px}
+    #recent-work-theme .rw-btn{width:36px; height:36px; border-radius:50%; border:0; background:#ef4444; color:#fff; display:grid; place-items:center; cursor:pointer}
+    #recent-work-theme .rw-btn[disabled]{opacity:.5; cursor:not-allowed}
+    @media (max-width: 1000px){ #recent-work-theme .rw-card{flex-basis:calc(33.333% - 11px);} }
+    @media (max-width: 720px){ #recent-work-theme .rw-card{flex-basis:calc(50% - 8px);} }
+    @media (max-width: 480px){ #recent-work-theme .rw-card{flex-basis:100%; height:220px} }
+  </style>
+  <div class="rw-viewport">
+    <div class="rw-track" data-index="0">
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop');">
+        <h3>JIGSAW</h3>
+        <a href="/services/music-event/" aria-label="Open Music Event"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1200&auto=format&fit=crop');">
+        <h3>POINTR</h3>
+        <a href="/services/corporate-event/" aria-label="Open Corporate Event"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1200&auto=format&fit=crop');">
+        <h3>FATFACE</h3>
+        <a href="/services/montage/" aria-label="Open Montage"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop');">
+        <h3>Maisto</h3>
+        <a href="/services/music-video/" aria-label="Open Music Video"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1495562569060-2eec283d3391?q=80&w=1200&auto=format&fit=crop');">
+        <h3>Travel Film</h3>
+        <a href="/services/travel-video/" aria-label="Open Travel Video"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop');">
+        <h3>Social Campaign</h3>
+        <a href="/services/social-media-campaign/" aria-label="Open Social Media Campaign"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?q=80&w=1200&auto=format&fit=crop');">
+        <h3>Short Film</h3>
+        <a href="/services/short-film-tvc/" aria-label="Open Short Film TVC"></a>
+      </div>
+      <div class="rw-card" style="background-image:url('https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop');">
+        <h3>Wedding</h3>
+        <a href="/services/wedding/" aria-label="Open Wedding"></a>
+      </div>
+    </div>
+  </div>
+  <div class="rw-ctrl">
+    <button class="rw-btn" id="rw-prev-theme" aria-label="Previous">⟨</button>
+    <button class="rw-btn" id="rw-next-theme" aria-label="Next">⟩</button>
+  </div>
+  <script>(function(){
+    const wrap = document.getElementById('recent-work-theme');
+    if(!wrap) return;
+    const track = wrap.querySelector('.rw-track');
+    const prev = document.getElementById('rw-prev-theme');
+    const next = document.getElementById('rw-next-theme');
+    const cards = () => Array.from(track.children);
+    function pv(){ const w = window.innerWidth; if(w<=480) return 1; if(w<=720) return 2; if(w<=1000) return 3; return 4; }
+    function max(){ return Math.max(0, cards().length - pv()); }
+    function go(i){ i = Math.max(0, Math.min(i, max())); track.dataset.index = String(i); const c = cards()[0]; if(!c) return; const gap=16; const w=c.getBoundingClientRect().width + gap; track.style.transform = `translateX(${-i*w}px)`; prev.disabled = i===0; next.disabled = i===max(); }
+    prev.addEventListener('click', ()=> go(Number(track.dataset.index||0)-1));
+    next.addEventListener('click', ()=> go(Number(track.dataset.index||0)+1));
+    window.addEventListener('resize', ()=> go(Number(track.dataset.index||0)));
+    go(0);
+  })();</script>
+</section>
+<!-- /wp:html -->
+</div>
+<!-- /wp:group -->
